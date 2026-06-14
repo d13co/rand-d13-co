@@ -1,4 +1,5 @@
 {
-  "name": "rand-withdraw",
-  "pages_build_output_dir": "./dist"
+  "name": "rand-d13-co",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-06-14"
 }

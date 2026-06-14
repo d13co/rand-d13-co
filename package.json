@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "deploy": "pnpm build && wrangler pages deploy"
   },
-  "repository": "https://github.com/d13co/rand-withdraw",
+  "repository": "https://github.com/d13co/rand-d13-co",
   "keywords": [],
   "author": "",
   "license": "ISC",

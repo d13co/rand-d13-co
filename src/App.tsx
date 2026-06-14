@@ -133,7 +133,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <a href="https://github.com/d13co/rand-withdraw" target="_blank" rel="noreferrer">
+        <a href="https://github.com/d13co/rand-d13-co" target="_blank" rel="noreferrer">
           GitHub
         </a>
       </footer>
