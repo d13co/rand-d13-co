@@ -1,0 +1,4 @@
+{
+  "name": "rand-withdraw",
+  "pages_build_output_dir": "./dist"
+}

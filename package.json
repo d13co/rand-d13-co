@@ -1,0 +1,38 @@
+{
+  "name": "rand-withdraw",
+  "version": "1.0.0",
+  "description": "Reclaim NFTs from your Rand Gallery listings by deleting the listing contract.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "deploy": "pnpm build && wrangler pages deploy"
+  },
+  "repository": "https://github.com/d13co/rand-withdraw",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.11.0",
+  "dependencies": {
+    "@algorandfoundation/algokit-utils": "^9.2.0",
+    "@blockshake/defly-connect": "^1.2.1",
+    "@perawallet/connect": "^1.5.1",
+    "@tanstack/react-query": "^5.90.21",
+    "@txnlab/use-wallet-react": "^4.6.0",
+    "@txnlab/use-wallet-ui-react": "^1.1.0",
+    "algosdk": "^3.5.2",
+    "buffer": "^6.0.3",
+    "lute-connect": "^1.7.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "wrangler": "^4.70.0"
+  }
+}
