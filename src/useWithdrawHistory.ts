@@ -10,7 +10,7 @@ export interface WithdrawalRecord {
   timestamp: number
 }
 
-const STORAGE_KEY = 'rand-withdraw-history'
+const STORAGE_KEY = 'exa-withdraw-history'
 
 function load(): WithdrawalRecord[] {
   try {

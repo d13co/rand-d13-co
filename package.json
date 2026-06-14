@@ -1,7 +1,7 @@
 {
-  "name": "rand-withdraw",
+  "name": "exa-withdraw",
   "version": "1.0.0",
-  "description": "Reclaim NFTs from your Rand Gallery listings by deleting the listing contract.",
+  "description": "Reclaim NFTs from your legacy Exa listings by deleting the listing contract.",
   "main": "index.js",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "deploy": "pnpm build && wrangler pages deploy"
   },
-  "repository": "https://github.com/d13co/rand-d13-co",
+  "repository": "https://github.com/d13co/exa.d13.co",
   "keywords": [],
   "author": "",
   "license": "ISC",

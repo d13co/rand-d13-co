@@ -1,11 +1,11 @@
-# Rand Gallery Withdraw
+# Exa Withdraw
 
-Reclaim NFTs locked in your [Rand Gallery](https://www.randgallery.com) listings.
+Reclaim NFTs locked in your legacy Exa listings.
 
 ## What it does
 
-Each Rand Gallery listing is its own on-chain sale contract that escrows your NFT. This dApp scans the
-applications **you created**, detects the ones that are standard Rand listings (they reference the Rand
+Each Exa listing is its own on-chain sale contract that escrows your NFT. This dApp scans the
+applications **you created**, detects the ones that are standard Exa listings (they reference the Exa
 marketplace app `829144306` in their global state), and lets you withdraw each one.
 
 Withdrawing **deletes** the listing contract: the escrowed NFT is returned to you and the listing's escrow
@@ -13,7 +13,7 @@ ALGO is refunded. A standard listing's delete handler requires the seller to alr
 **and** requires the delete to be a solo transaction (`GroupSize == 1`), so these can't be bundled. If you're
 not opted into the NFT, withdrawal takes two signatures: a separate opt-in first, then the solo delete.
 
-**Not all Rand listings are supported.** Only standard per-listing sale contracts you created are detected —
+**Not all Exa listings are supported.** Only standard per-listing sale contracts you created are detected —
 auctions, other contract versions, and listings created through other tooling may not appear.
 
 ## Wallets

@@ -1,17 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
-import { ALGOD_BASE, INDEXER_BASE, IPFS_GATEWAY, RAND_MARKETPLACE_APP_ID } from './constants'
+import { ALGOD_BASE, INDEXER_BASE, IPFS_GATEWAY, EXA_MARKETPLACE_APP_ID } from './constants'
 
-export interface RandAsset {
+export interface ExaAsset {
   assetId: bigint
   name?: string
   unitName?: string
   imageUrl?: string
 }
 
-export interface RandListing {
+export interface ExaListing {
   appId: bigint
   seller: string | null
-  assets: RandAsset[]
+  assets: ExaAsset[]
   // ALGO held by the listing escrow — refunded to the seller on withdrawal.
   escrowAlgo: number
   // Whether the NFT was actually deposited. A listing's sale-type (`ST`) is
@@ -85,7 +85,7 @@ async function fetchEscrowAlgo(appId: bigint): Promise<number> {
   }
 }
 
-async function fetchAssetMeta(assetId: bigint): Promise<RandAsset> {
+async function fetchAssetMeta(assetId: bigint): Promise<ExaAsset> {
   try {
     const res = await fetch(`${INDEXER_BASE}/v2/assets/${assetId}`)
     if (!res.ok) return { assetId }
@@ -102,8 +102,8 @@ async function fetchAssetMeta(assetId: bigint): Promise<RandAsset> {
   }
 }
 
-async function fetchListings(address: string): Promise<RandListing[]> {
-  const listings: RandListing[] = []
+async function fetchListings(address: string): Promise<ExaListing[]> {
+  const listings: ExaListing[] = []
   let nextToken: string | undefined
 
   // Page through every app the account has created.
@@ -121,9 +121,9 @@ async function fetchListings(address: string): Promise<RandListing[]> {
       const state: TealKeyValue[] = app.params?.['global-state'] ?? []
       if (state.length === 0) continue
 
-      // A standard Rand listing references the marketplace app under `RMAI`.
+      // A standard Exa listing references the marketplace app under `RMAI`.
       const rmai = findKey(state, 'RMAI')
-      if (!rmai || BigInt(rmai.uint) !== RAND_MARKETPLACE_APP_ID) continue
+      if (!rmai || BigInt(rmai.uint) !== EXA_MARKETPLACE_APP_ID) continue
 
       const assetIds = findAssetIds(state)
       if (assetIds.length === 0) continue
@@ -149,7 +149,7 @@ async function fetchListings(address: string): Promise<RandListing[]> {
 
   // Enrich every referenced asset with its name / unit / image, and fetch each
   // listing's escrow ALGO balance (the refund amount).
-  const metaCache = new Map<string, Promise<RandAsset>>()
+  const metaCache = new Map<string, Promise<ExaAsset>>()
   await Promise.all([
     ...listings.flatMap((l) =>
       l.assets.map(async (a, i) => {
@@ -166,9 +166,9 @@ async function fetchListings(address: string): Promise<RandListing[]> {
   return listings
 }
 
-export function useRandListings(address: string | null) {
+export function useExaListings(address: string | null) {
   const { data, isFetching, error, refetch } = useQuery({
-    queryKey: ['rand-listings', address],
+    queryKey: ['exa-listings', address],
     queryFn: () => fetchListings(address!),
     enabled: !!address,
     retry: false,

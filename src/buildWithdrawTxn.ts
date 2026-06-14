@@ -1,7 +1,7 @@
 import { AlgorandClient } from '@algorandfoundation/algokit-utils'
 import algosdk, { TransactionSigner } from 'algosdk'
 
-// Withdrawing a Rand listing = deleting the per-listing sale contract. On delete
+// Withdrawing an Exa listing = deleting the per-listing sale contract. On delete
 // the contract returns the escrowed NFT(s) to the seller and refunds the
 // escrow's ALGO (via a close-out).
 //
@@ -53,12 +53,12 @@ export function buildWithdrawGroup(
     onComplete: algosdk.OnApplicationComplete.DeleteApplicationOC,
     assetReferences: assetIds,
     staticFee: (WITHDRAW_FEE).microAlgo(),
-    note: 'rand.d13.co',
+    note: 'exa.d13.co',
     signer,
   })
 }
 
-// Recursively sum ALGO delivered to `address` across inner txns. The Rand
+// Recursively sum ALGO delivered to `address` across inner txns. The Exa
 // delete refunds the escrow via a close-out (amount 0, closeRemainderTo seller),
 // so we count both direct payment amounts and close-remainder amounts.
 export function findAlgoPayout(

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useWallet } from '@txnlab/use-wallet-react'
 import { WalletButton } from '@txnlab/use-wallet-ui-react'
 import { AlgorandClient } from '@algorandfoundation/algokit-utils'
-import { useRandListings, RandListing } from './useRandListings'
+import { useExaListings, ExaListing } from './useExaListings'
 import { useAccountAssets } from './useAccountAssets'
 import { useSimulate } from './useSimulate'
 import { useWithdrawHistory, WithdrawalRecord } from './useWithdrawHistory'
@@ -20,7 +20,7 @@ export default function App() {
   const address = activeAccount?.address ?? null
   const route = useHashRoute()
 
-  const { listings, loading: listingsLoading, error: listingsError, refetch: refetchListings } = useRandListings(address)
+  const { listings, loading: listingsLoading, error: listingsError, refetch: refetchListings } = useExaListings(address)
   const { held, error: heldError, refetch: refetchHeld } = useAccountAssets(address)
   const { history, addRecord } = useWithdrawHistory()
   const { showError } = useError()
@@ -45,19 +45,19 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1>Legacy Rand Gallery Withdraw</h1>
+        <h1>Legacy Exa Withdraw</h1>
         <WalletButton />
       </header>
 
       <main className="main">
         <div className="card intro">
           <p>
-            Reclaim the NFTs locked in your <strong>legacy Rand Gallery</strong> listings. Each listing is its own
+            Reclaim the NFTs locked in your <strong>legacy Exa</strong> listings. Each listing is its own
             on-chain contract; withdrawing deletes that contract, returning the NFT and refunding its escrow ALGO
             to you.
           </p>
           <p className="card-note">
-            <strong>Note: not all legacy Rand listings are supported.</strong> Only some standard per-listing sale contracts that you created
+            <strong>Note: not all legacy Exa listings are supported.</strong> Only some standard per-listing sale contracts that you created
             are detected here - auctions, bundles using other contract versions, and listings made through other
             tooling may not appear.
           </p>
@@ -93,7 +93,7 @@ export default function App() {
                 ))}
               </>
             ) : (
-              <div className="card empty-state"><p>No withdrawable Rand listings found for this account.</p></div>
+              <div className="card empty-state"><p>No withdrawable Exa listings found for this account.</p></div>
             )}
 
             {history.length > 0 && (
@@ -133,7 +133,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <a href="https://github.com/d13co/rand-d13-co" target="_blank" rel="noreferrer">
+        <a href="https://github.com/d13co/exa.d13.co" target="_blank" rel="noreferrer">
           GitHub
         </a>
       </footer>
@@ -148,7 +148,7 @@ function ListingCard({
   onWithdrawn,
   refetchHeld,
 }: {
-  listing: RandListing
+  listing: ExaListing
   address: string
   held: Set<string> | null
   onWithdrawn: (record: WithdrawalRecord) => void

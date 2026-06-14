@@ -43,7 +43,7 @@ export function useSimulate(
 ) {
   const enabled = !!address && canSimulate
   const { data, isFetching, error } = useQuery({
-    queryKey: ['rand-sim', address, appId.toString()],
+    queryKey: ['exa-sim', address, appId.toString()],
     queryFn: () => simulate(address!, appId, assetIds),
     enabled,
     retry: false,

@@ -1,7 +1,7 @@
-// Rand Gallery's marketplace management app. Every standard per-listing sale
+// Exa's marketplace management app. Every standard per-listing sale
 // contract records this in its global state under the `RMAI` key, which is how
-// we recognise an app as a Rand listing.
-export const RAND_MARKETPLACE_APP_ID = 829144306n
+// we recognise an app as an Exa listing.
+export const EXA_MARKETPLACE_APP_ID = 829144306n
 
 export const ALGO_DECIMALS = 6
 
